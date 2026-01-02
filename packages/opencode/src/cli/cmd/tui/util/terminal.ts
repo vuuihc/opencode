@@ -17,7 +17,8 @@ export namespace Terminal {
     foreground: RGBA | null
     colors: RGBA[]
   }> {
-    if (!process.stdin.isTTY) return { background: null, foreground: null, colors: [] }
+    if (!process.stdin.isTTY || !process.env.TERM || process.env.TERM === "dumb")
+      return { background: null, foreground: null, colors: [] }
 
     return new Promise((resolve) => {
       let background: RGBA | null = null

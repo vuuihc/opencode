@@ -83,7 +83,12 @@ export const SessionListCommand = cmd({
         output = formatSessionTable(limitedSessions)
       }
 
-      const shouldPaginate = process.stdout.isTTY && !args.maxCount && args.format === "table"
+      const shouldPaginate =
+        process.stdout.isTTY &&
+        process.env.TERM &&
+        process.env.TERM !== "dumb" &&
+        !args.maxCount &&
+        args.format === "table"
 
       if (shouldPaginate) {
         const proc = Bun.spawn({

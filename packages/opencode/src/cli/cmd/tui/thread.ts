@@ -83,7 +83,8 @@ export const TuiThreadCommand = cmd({
     const opts = await resolveNetworkOptions(args)
     const server = await client.call("server", opts)
     const prompt = await iife(async () => {
-      const piped = !process.stdin.isTTY ? await Bun.stdin.text() : undefined
+      const piped =
+        !process.stdin.isTTY || !process.env.TERM || process.env.TERM === "dumb" ? await Bun.stdin.text() : undefined
       if (!args.prompt) return piped
       return piped ? piped + "\n" + args.prompt : args.prompt
     })
